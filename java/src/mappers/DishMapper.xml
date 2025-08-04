@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wtb.javatool.dao.DishMapper">
+	<insert id="save" parameterType="com.wtb.javatool.entity.Dish">
+		INSERT INTO dish (name, price, description, create_time, update_time)
+			VALUES(#{name}, #{price,jdbcType=DECIMAL},#{description},#{createTime},#{updateTime})
+	</insert>
+
+	<update id="update">
+		UPDATE dish
+			SET name = #{name},price = #{price,jdbcType=DECIMAL},description= #{description}
+		WHERE id = #{id}
+	</update>
+
+	<delete id="delete">
+    	DELETE FROM dish WHERE id = #{id}
+	</delete>
+
+	<select id="listAll" resultType="com.wtb.javatool.entity.Dish">
+		SELECT * FROM dish
+			ORDER BY create_time DESC
+	</select>
+</mapper>

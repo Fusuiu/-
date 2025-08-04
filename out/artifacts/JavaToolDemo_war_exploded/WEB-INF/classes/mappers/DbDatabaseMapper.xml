@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wtb.javatool.dao.DbDatabaseMapper">
+
+    <insert id="insertDbDatabase">
+        INSERT INTO db_database (
+            id,
+            db_name,
+            db_desc,
+            db_type,
+            permission_reason,
+            status,
+
+            applicant_id,
+            applicant_type,
+            created_at,
+            course_id  -- 新增字段
+        ) VALUES (
+                     #{dbDatabase.id},
+                     #{dbDatabase.dbName},
+                     #{dbDatabase.dbDesc},
+                     #{dbDatabase.dbType},
+                     #{dbDatabase.permission},
+                     #{dbDatabase.status},
+
+                     #{dbDatabase.applicantId},
+                     #{dbDatabase.applicantType},
+                     #{dbDatabase.createdAt},
+                     #{dbDatabase.course_id}  -- 新增字段
+                 )
+    </insert>
+    <delete id="deleteDbDatabaseById">
+        DELETE FROM db_database WHERE id = #{id}
+    </delete>
+    <select id="getAllDbDatabaseInfo" resultType="com.wtb.javatool.entity.DbDatabase">
+        SELECT
+            id,
+            db_name AS dbName,
+            db_desc AS dbDesc,
+            db_type AS dbType,
+            permission_reason,
+            status,
+
+            applicant_id AS applicantId,
+            applicant_type AS applicantType,
+            created_at AS createdAt,
+            course_id AS course_id  -- 新增字段
+        FROM db_database
+    </select>
+</mapper>

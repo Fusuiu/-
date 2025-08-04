@@ -1,0 +1,10 @@
+/* variables.module.css */
+:root {
+    --primary-color: red; /* 设置默认值 */
+    --secondary-color: blue; /* 设置默认值 */
+    --first-color: #007aff;
+    --second-color: #4F83CC;
+    --third-color: #82B1FF;
+    --fourth-color: #3D7245;
+    --fifth-color: #59A869;
+}

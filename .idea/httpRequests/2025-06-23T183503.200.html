@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Java工具实例（菜品管理工具）</title>
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-status-bar-style" content="black">
+    <style type="text/css">
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border: 0;
+        }
+    </style>
+
+</head>
+<body>
+<iframe id="iframe" src=""></iframe>
+
+</body>
+<script type="text/javascript">
+    /* var iframe = document.getElementById("iframe");
+    var params = '&actionUrl=http://localhost:8081/actRunTool?gid=16800020069&tp=8f3bece648faa937062ec99271d64e612fa8805ec4050204ff0e5a72a8fb3b8872fcd271b9ff7521f1dad9d1376623866782f138b382ccb38f89c4e0730e24d6f7f2faecbbd20baf1e8cc3c28951c3ea7e128218997c36ae5a0ff27f23a406d74bf651894889c7cedb94b12261fff166810f4d0070026ea2b2c0e481a3e13570efcb4508380ffd7caaf812f14357b66f1b58ffa4d260e95416026e158513f8e00886911469dae54c9671df9f280cfe82dab452486585baff98f1dc3805fa1e1562e0eca91731ad36eab06c36b9d8f642f1a3629c445b797eef207fb549c532ce325563f71f2d2c5c3e15cfa5aa038b8a&param=' +
+                '&runToolUrl=https://test.wetoband.com/tre//runToolWithToolShopToolID?gid=16800020069&accessToken=&clientType=101' +
+                '&forwardUrl=http://localhost:8081/runTool4ward?gid=16800020069&tp=8f3bece648faa937062ec99271d64e612fa8805ec4050204ff0e5a72a8fb3b8872fcd271b9ff7521f1dad9d1376623866782f138b382ccb38f89c4e0730e24d6f7f2faecbbd20baf1e8cc3c28951c3ea7e128218997c36ae5a0ff27f23a406d74bf651894889c7cedb94b12261fff166810f4d0070026ea2b2c0e481a3e13570efcb4508380ffd7caaf812f14357b66f1b58ffa4d260e95416026e158513f8e00886911469dae54c9671df9f280cfe82dab452486585baff98f1dc3805fa1e1562e0eca91731ad36eab06c36b9d8f642f1a3629c445b797eef207fb549c532ce325563f71f2d2c5c3e15cfa5aa038b8a&param=' +
+                '&resourceUrl=http://localhost:8081/resource/' +
+                '&coreUrl=https://test.wetoband.com/core/' +
+                '&param={param=, tp=07c1af144bed65f3dc8d6bd11062e3e7be1818aa3f67a39606f3a70ab7bfb9f5156421f9d04bbe144d76581daa9938310d34a16fbac4413d2918605373d9c55c509f245a694380588851a9d92bce540031ec81eb1c17d5921dd339df786d8b30dd7bf338d3f7e79b50dfe77b330665068c964690b35b519a6035d451018b7ba88a324552d9c113ce5289d709094cb0cb28da69fc1dcff062c6c6385e896fa82e586380f2293264bec67ed448d5bf32c2bffb15126b1371edc2530ccbaf45469ea9cb65bdb5ae2a002c968d97749145fb87afdcec88be60a0803b03d2ec4d97a95a8ff50a2827835ce6aaa960eca78e55, returnType=PAGE}'
+                
+    iframe.src = 'http://127.0.0.1:8000?userID=69772' +
+                        '&accessToken=' +
+                        '&bandID=16800020069' +
+                        '&clientType=101' +
+                        '&toolID=0' +
+                        '&aid=21419389378723787447' + encodeURIComponent(params); */
+    window.g_actToolUrl = 'http://localhost:8081/actRunTool?gid=16800020069&tp=8f3bece648faa937062ec99271d64e612fa8805ec4050204ff0e5a72a8fb3b8872fcd271b9ff7521f1dad9d1376623866782f138b382ccb38f89c4e0730e24d6f7f2faecbbd20baf1e8cc3c28951c3ea7e128218997c36ae5a0ff27f23a406d74bf651894889c7cedb94b12261fff166810f4d0070026ea2b2c0e481a3e13570efcb4508380ffd7caaf812f14357b66f1b58ffa4d260e95416026e158513f8e00886911469dae54c9671df9f280cfe82dab452486585baff98f1dc3805fa1e1562e0eca91731ad36eab06c36b9d8f642f1a3629c445b797eef207fb549c532ce325563f71f2d2c5c3e15cfa5aa038b8a&param='; // 数据接口
+    window.g_runToolUrl = 'https://test.wetoband.com/tre//runToolWithToolShopToolID?gid=16800020069&accessToken=&clientType=101'; // 工具调用
+    window.g_forwardUrl = 'http://localhost:8081/runTool4ward?gid=16800020069&tp=8f3bece648faa937062ec99271d64e612fa8805ec4050204ff0e5a72a8fb3b8872fcd271b9ff7521f1dad9d1376623866782f138b382ccb38f89c4e0730e24d6f7f2faecbbd20baf1e8cc3c28951c3ea7e128218997c36ae5a0ff27f23a406d74bf651894889c7cedb94b12261fff166810f4d0070026ea2b2c0e481a3e13570efcb4508380ffd7caaf812f14357b66f1b58ffa4d260e95416026e158513f8e00886911469dae54c9671df9f280cfe82dab452486585baff98f1dc3805fa1e1562e0eca91731ad36eab06c36b9d8f642f1a3629c445b797eef207fb549c532ce325563f71f2d2c5c3e15cfa5aa038b8a&param='; // 跳转接口
+    window.g_resourceUrl = 'http://localhost:8081/resource/'; // 静态资源
+    window.g_userId = '69772'; // 当前用户账号
+    window.g_userName = ''
+    window.g_accessToken = ''; // 当前用户的accessToken
+    window.g_bandId = '16800020069'; // 当前运行的帮区ID
+    window.g_param = '{param=, tp=07c1af144bed65f3dc8d6bd11062e3e7be1818aa3f67a39606f3a70ab7bfb9f5156421f9d04bbe144d76581daa9938310d34a16fbac4413d2918605373d9c55c509f245a694380588851a9d92bce540031ec81eb1c17d5921dd339df786d8b30dd7bf338d3f7e79b50dfe77b330665068c964690b35b519a6035d451018b7ba88a324552d9c113ce5289d709094cb0cb28da69fc1dcff062c6c6385e896fa82e586380f2293264bec67ed448d5bf32c2bffb15126b1371edc2530ccbaf45469ea9cb65bdb5ae2a002c968d97749145fb87afdcec88be60a0803b03d2ec4d97a95a8ff50a2827835ce6aaa960eca78e55, returnType=PAGE}'; // 工具运行参数
+    window.g_clientType = '101'; // 工具当前的运行平台
+    window.g_toolId = '0'; // 工具的ID
+    window.g_coreUrl = 'https://test.wetoband.com/core/'; //开放接口
+    window.g_bandObjId = '16800151335'; //开放接口
+    window.g_bandName = '六、学风建设与学生指导';
+    window.g_aid = '21419389378723787447';
+    //加载iframe
+    var iframe = document.getElementById("iframe");
+    iframe.src = "http://localhost:8000";
+    if (iframe.attachEvent) {
+        iframe.attachEvent("onload", function () {
+            postData();
+        });
+    } else {
+        iframe.onload = function () {
+            postData();
+        };
+    }
+
+    function postData() {
+        document.getElementById("iframe").contentWindow.postMessage({
+            "actionUrl": window.g_actToolUrl,
+            "runToolUrl": window.g_runToolUrl,
+            "forwardUrl": window.g_forwardUrl,
+            "resourceUrl": window.g_resourceUrl,
+            "userID": window.g_userId,
+            "userName": window.g_userName,
+            "accessToken": window.g_accessToken,
+            "bandID": window.g_bandId,
+            "param": window.g_param,
+            "clientType": window.g_clientType,
+            "toolID": window.g_toolId,
+            "coreUrl": window.g_coreUrl,
+            "bandObjId": window.g_bandObjId,
+            "bandName": window.g_bandName,
+            "aid": window.g_aid,
+        }, "*")
+    }
+</script>
+</html>

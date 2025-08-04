@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wtb.javatool.dao.DatabaseApplyInfoMapper">
+
+    <select id="getAllApplyInfo" resultType="com.wtb.javatool.entity.DatabaseApplyInfo">
+        SELECT
+            id,
+            db_name AS dbName,
+            db_desc AS dbDesc,
+            db_type AS dbType,
+            permission_reason AS permission,
+            status AS status,
+            applicant_id AS applicantId,
+            applicant_type AS applicantType,
+            created_at AS createdAt,
+            course_id AS course_id  -- 新增字段
+        FROM database_application
+    </select>
+
+    <select id="getApplyInfoById" resultType="com.wtb.javatool.entity.DatabaseApplyInfo">
+        SELECT
+            id,
+            db_name AS dbName,
+            db_desc AS dbDesc,
+            db_type AS dbType,
+            permission_reason AS permission,
+            status AS status,
+            applicant_id AS applicantId,
+            applicant_type AS applicantType,
+            created_at AS createdAt,
+            course_id AS course_id  -- 新增字段
+        FROM database_application
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE database_application
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

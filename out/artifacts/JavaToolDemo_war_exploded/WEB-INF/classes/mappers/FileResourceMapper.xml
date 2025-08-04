@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wtb.javatool.dao.FileResourceMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="FileResourceResultMap" type="com.wtb.javatool.entity.FileResource">
+        <id column="id" property="id"/>
+        <result column="file_name" property="fileName"/>
+        <result column="file_path" property="filePath"/>
+        <result column="file_type" property="fileType"/>
+        <result column="file_extension" property="fileExtension"/>
+        <result column="file_size" property="fileSize"/>
+        <result column="uploader_id" property="uploaderId"/>
+        <result column="uploader_name" property="uploaderName"/>
+        <result column="upload_time" property="uploadTime"/>
+        <result column="description" property="description"/>
+        <result column="category" property="category"/>
+        <result column="tags" property="tags"/>
+        <result column="download_count" property="downloadCount"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="status" property="status"/>
+        <result column="is_public" property="isPublic"/>
+        <result column="md5_hash" property="md5Hash"/>
+        <result column="thumbnail_path" property="thumbnailPath"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <!-- 插入文件资源 -->
+    <insert id="insert" parameterType="com.wtb.javatool.entity.FileResource" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO file_resource (
+            file_name, file_path, file_type, file_extension, file_size,
+            uploader_id, uploader_name, upload_time, description, category,
+            tags, download_count, view_count, status, is_public,
+            md5_hash, thumbnail_path, created_at, updated_at, deleted
+        ) VALUES (
+            #{fileName}, #{filePath}, #{fileType}, #{fileExtension}, #{fileSize},
+            #{uploaderId}, #{uploaderName}, #{uploadTime}, #{description}, #{category},
+            #{tags}, #{downloadCount}, #{viewCount}, #{status}, #{isPublic},
+            #{md5Hash}, #{thumbnailPath}, #{createdAt}, #{updatedAt}, #{deleted}
+        )
+    </insert>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource WHERE id = #{id} AND deleted = 0
+    </select>
+
+    <!-- 根据文件路径查询 -->
+    <select id="selectByFilePath" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource WHERE file_path = #{filePath} AND deleted = 0
+    </select>
+
+    <!-- 根据MD5哈希值查询 -->
+    <select id="selectByMd5Hash" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource WHERE md5_hash = #{md5Hash} AND deleted = 0
+    </select>
+
+    <!-- 查询所有文件资源（分页） -->
+    <select id="selectAll" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource 
+        WHERE deleted = 0 
+        ORDER BY upload_time DESC 
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 根据上传者ID查询 -->
+    <select id="selectByUploaderId" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource 
+        WHERE uploader_id = #{uploaderId} AND deleted = 0 
+        ORDER BY upload_time DESC
+    </select>
+
+    <!-- 根据文件类型查询 -->
+    <select id="selectByFileType" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource 
+        WHERE file_type = #{fileType} AND deleted = 0 
+        ORDER BY upload_time DESC
+    </select>
+
+    <!-- 根据分类查询 -->
+    <select id="selectByCategory" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource 
+        WHERE category = #{category} AND deleted = 0 
+        ORDER BY upload_time DESC
+    </select>
+
+    <!-- 根据状态查询 -->
+    <select id="selectByStatus" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource 
+        WHERE status = #{status} AND deleted = 0 
+        ORDER BY upload_time DESC
+    </select>
+
+    <!-- 搜索文件资源 -->
+    <select id="searchFiles" resultMap="FileResourceResultMap">
+        SELECT * FROM file_resource 
+        WHERE deleted = 0 
+        AND (file_name LIKE CONCAT('%', #{keyword}, '%') 
+             OR description LIKE CONCAT('%', #{keyword}, '%')
+             OR tags LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY upload_time DESC
+    </select>
+
+    <!-- 更新文件资源 -->
+    <update id="update" parameterType="com.wtb.javatool.entity.FileResource">
+        UPDATE file_resource SET
+            file_name = #{fileName},
+            file_path = #{filePath},
+            file_type = #{fileType},
+            file_extension = #{fileExtension},
+            file_size = #{fileSize},
+            uploader_id = #{uploaderId},
+            uploader_name = #{uploaderName},
+            upload_time = #{uploadTime},
+            description = #{description},
+            category = #{category},
+            tags = #{tags},
+            download_count = #{downloadCount},
+            view_count = #{viewCount},
+            status = #{status},
+            is_public = #{isPublic},
+            md5_hash = #{md5Hash},
+            thumbnail_path = #{thumbnailPath},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 更新下载次数 -->
+    <update id="updateDownloadCount">
+        UPDATE file_resource 
+        SET download_count = download_count + 1, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 更新查看次数 -->
+    <update id="updateViewCount">
+        UPDATE file_resource 
+        SET view_count = view_count + 1, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 逻辑删除 -->
+    <update id="deleteById">
+        UPDATE file_resource 
+        SET deleted = 1, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 物理删除 -->
+    <delete id="deleteByIdPhysical">
+        DELETE FROM file_resource WHERE id = #{id}
+    </delete>
+
+    <!-- 统计文件总数 -->
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM file_resource WHERE deleted = 0
+    </select>
+
+    <!-- 统计分类文件数量 -->
+    <select id="countByCategory" resultType="map">
+        SELECT 
+            category,
+            COUNT(*) as count,
+            SUM(file_size) as total_size
+        FROM file_resource 
+        WHERE deleted = 0 
+        GROUP BY category
+        ORDER BY count DESC
+    </select>
+
+    <!-- 统计上传者文件数量 -->
+    <select id="countByUploader" resultType="map">
+        SELECT 
+            uploader_id,
+            uploader_name,
+            COUNT(*) as count,
+            SUM(file_size) as total_size
+        FROM file_resource 
+        WHERE deleted = 0 
+        GROUP BY uploader_id, uploader_name
+        ORDER BY count DESC
+    </select>
+
+    <!-- 获取文件大小统计 -->
+    <select id="getFileSizeStats" resultType="map">
+        SELECT 
+            COUNT(*) as total_files,
+            SUM(file_size) as total_size,
+            AVG(file_size) as avg_size,
+            MAX(file_size) as max_size,
+            MIN(file_size) as min_size
+        FROM file_resource 
+        WHERE deleted = 0
+    </select>
+
+</mapper> 

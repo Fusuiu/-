@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/java/WebRoot/WEB-INF/custom-lib" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/java/lib" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/java/src" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/java/src/mappers" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/java/tempResources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/vite/dist/css" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/vite/dist/images" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/vite/dist/js" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/vite/dist/pages" charset="UTF-8" />
+  </component>
+</project>
